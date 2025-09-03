@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lete - Portfolio</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #0066cc;
+            --accent-light: #00aaff;
+            --border-color: #333333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(-45deg, #000000, #111111, #0066cc, #004499);
+            background-size: 400% 400%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-glow:hover {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(0, 102, 204, 0.5); }
+            to { box-shadow: 0 0 30px rgba(0, 102, 204, 0.8), 0 0 40px rgba(0, 102, 204, 0.3); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+        
+        .nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover {
+            color: var(--accent-blue);
+        }
+        
+        /* Sections */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-gradient-text {
+            background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent-blue) 25%, #000000 50%, var(--accent-light) 75%, var(--text-primary) 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textFlow 8s ease-in-out infinite;
+        }
+        
+        @keyframes textFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            z-index: 10;
+            position: relative;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 800px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--accent-blue);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--accent-blue);
+            background: rgba(0, 102, 204, 0.1);
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 4rem;
+        }
+        
+        .skill-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .skill-btn {
+            width: 100%;
+            text-align: left;
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+        }
+        
+        .skill-btn.active {
+            border-color: var(--accent-blue);
+            background: rgba(0, 102, 204, 0.1);
+        }
+        
+        .skill-btn:hover {
+            transform: scale(1.02);
+        }
+        
+        .skill-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .skill-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .skill-icon.games { background: rgba(0, 102, 204, 0.2); }
+        .skill-icon.web { background: rgba(0, 170, 255, 0.2); }
+        .skill-icon.python { background: rgba(0, 102, 204, 0.2); }
+        .skill-icon.editing { background: rgba(138, 43, 226, 0.2); }
+        
+        .skill-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .skill-details {
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            min-height: 400px;
+        }
+        
+        .skill-years {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent-blue);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-desc {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .skill-detail-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        
+        .skill-bullet {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-blue);
+            border-radius: 50%;
+            margin-top: 8px;
+            margin-right: 0.75rem;
+            flex-shrink: 0;
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .project-card {
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+        }
+        
+        .project-header {
+            height: 200px;
+            background: linear-gradient(-45deg, var(--accent-blue), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-icon {
+            font-size: 2.5rem;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        .project-content {
+            padding: 2rem;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-tag {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+        }
+        
+        .project-tag.primary {
+            background: rgba(0, 102, 204, 0.2);
+            color: var(--accent-blue);
+        }
+        
+        .project-tag.secondary {
+            background: rgba(0, 170, 255, 0.2);
+            color: var(--accent-light);
+        }
+        
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 600;
+            gap: 0.5rem;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        
+        .contact-card {
+            background: rgba(17, 17, 17, 0.8);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+        
+        .contact-icon.discord {
+            background: linear-gradient(135deg, #5865F2, #7289DA);
+        }
+        
+        .contact-icon.github {
+            background: linear-gradient(135deg, #333, #000);
+        }
+        
+        .contact-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .section { padding: 3rem 1rem; }
+        }
+        
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav glass-effect">
+        <div class="nav-content">
+            <div class="logo">lete</div>
+            <ul class="nav-links">
+                <li><a class="nav-link" onclick="scrollToSection('inicio')">Inicio</a></li>
+                <li><a class="nav-link" onclick="scrollToSection('sobre-mi')">Sobre Mí</a></li>
+                <li><a class="nav-link" onclick="scrollToSection('proyectos')">Proyectos</a></li>
+                <li><a class="nav-link" onclick="scrollToSection('contacto')">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero gradient-bg">
+        <div class="hero-content animate-float">
+            <h1>
+                Desarrollador de
+                <span class="hero-gradient-text">Videojuegos</span>
+            </h1>
+            <p id="hero-description">Cargando...</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary hover-glow" onclick="scrollToSection('proyectos')">
+                    🎮 Ver Proyectos
+                </button>
+                <button class="btn btn-secondary" onclick="scrollToSection('contacto')">
+                    ✉️ Contactar
+                </button>
+            </div>
+        </div>
+        
+        <!-- Floating elements -->
+        <div style="position: absolute; top: 20%; left: 10%; font-size: 3rem; color: rgba(0, 102, 204, 0.2); animation: float 6s ease-in-out infinite;">
+            📦
+        </div>
+        <div style="position: absolute; bottom: 20%; right: 10%; font-size: 2rem; color: rgba(0, 170, 255, 0.2); animation: float 6s ease-in-out infinite; animation-delay: -2s;">
+            💻
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="sobre-mi" class="section">
+        <h2 class="section-title">
+            Sobre <span class="gradient-text">Mí</span>
+        </h2>
+        <p style="text-align: center; font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+            Desarrollador apasionado por crear experiencias digitales únicas
+        </p>
+        
+        <div class="skills-grid">
+            <div class="skill-buttons">
+                <button class="skill-btn active" id="skill-games" onclick="showSkill('games')">
+                    <div class="skill-header">
+                        <div class="skill-icon games">🎮</div>
+                        <div class="skill-title">Desarrollo de Videojuegos</div>
+                    </div>
+                    <p style="color: var(--text-secondary);">
+                        Especialización en Unity y Roblox Studio, creando experiencias interactivas envolventes.
+                    </p>
+                </button>
+                
+                <button class="skill-btn" id="skill-web" onclick="showSkill('web')">
+                    <div class="skill-header">
+                        <div class="skill-icon web">💻</div>
+                        <div class="skill-title">Desarrollo Web</div>
+                    </div>
+                    <p style="color: var(--text-secondary);">
+                        Más de 5 años creando aplicaciones web modernas y responsivas.
+                    </p>
+                </button>
+                
+                <button class="skill-btn" id="skill-python" onclick="showSkill('python')">
+                    <div class="skill-header">
+                        <div class="skill-icon python">🐍</div>
+                        <div class="skill-title">Python Development</div>
+                    </div>
+                    <p style="color: var(--text-secondary);">
+                        Más de 4 años de experiencia en Python, desde automatización hasta backends robustos.
+                    </p>
+                </button>
+                
+                <button class="skill-btn" id="skill-editing" onclick="showSkill('editing')">
+                    <div class="skill-header">
+                        <div class="skill-icon editing">🎬</div>
+                        <div class="skill-title">Edición de Video</div>
+                    </div>
+                    <p style="color: var(--text-secondary);">
+                        Experiencia en edición profesional y post-producción para contenido digital.
+                    </p>
+                </button>
+            </div>
+            
+            <div class="skill-details">
+                <div id="skill-content">
+                    <!-- Content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="proyectos" class="section" style="background: rgba(17, 17, 17, 0.3);">
+        <h2 class="section-title">
+            Mis <span class="gradient-text">Proyectos</span>
+        </h2>
+        <p style="text-align: center; font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+            Proyectos reales en producción que demuestran mi trabajo
+        </p>
+        
+        <div class="projects-grid" id="projects-container">
+            <!-- Projects will be loaded here -->
+        </div>
+        
+        <!-- Experience/Achievements Section -->
+        <div style="margin-top: 5rem;">
+            <h3 style="font-size: 2.5rem; font-weight: bold; text-align: center; margin-bottom: 1rem;">
+                Mi <span class="gradient-text">Experiencia</span>
+            </h3>
+            <p style="text-align: center; font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto 4rem;">
+                Años de experiencia construyendo soluciones digitales innovadoras
+            </p>
+            
+            <div class="projects-grid" id="achievements-container">
+                <!-- Achievements will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="section">
+        <h2 class="section-title">
+            Trabajemos <span class="gradient-text">Juntos</span>
+        </h2>
+        <p style="text-align: center; font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+            ¿Tienes un proyecto en mente? Me encantaría conocer tus ideas y ayudarte a hacerlas realidad
+        </p>
+        
+        <div class="contact-grid" id="contact-container">
+            <!-- Contact info will be loaded here -->
+        </div>
+    </section>
+
+    <script>
+        // Global variables
+        let portfolioData = {};
+        let currentSkill = 'games';
+
+        // Utility functions
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // API functions
+        async function fetchData(endpoint) {
+            try {
+                const response = await fetch(`/api/${endpoint}`);
+                return await response.json();
+            } catch (error) {
+                console.error('Error fetching data:', error);
+                return null;
+            }
+        }
+
+        // Initialize data
+        async function initializePortfolio() {
+            const profile = await fetchData('profile');
+            const skills = await fetchData('skills');
+            const projects = await fetchData('projects');
+            const achievements = await fetchData('achievements');
+
+            portfolioData = { profile, skills, projects, achievements };
+
+            // Update hero section
+            if (profile) {
+                document.getElementById('hero-description').textContent = profile.description;
+            }
+
+            // Load skills
+            if (skills) {
+                showSkill('games');
+            }
+
+            // Load projects
+            if (projects) {
+                loadProjects();
+            }
+
+            // Load achievements
+            if (achievements) {
+                loadAchievements();
+            }
+
+            // Load contact
+            if (profile) {
+                loadContact();
+            }
+        }
+
+        // Skills functionality
+        function showSkill(skillType) {
+            // Update active button
+            document.querySelectorAll('.skill-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(`skill-${skillType}`).classList.add('active');
+
+            const skill = portfolioData.skills[skillType];
+            if (!skill) return;
+
+            const content = document.getElementById('skill-content');
+            let html = `
+                <div class="fade-in">
+                    <div class="skill-years">${skill.years}</div>
+                    <div class="skill-desc">Años de Experiencia</div>
+                    <h3 style="font-size: 1.5rem; font-weight: bold; margin: 1rem 0; text-align: center;">${skill.title}</h3>
+                    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">${skill.description}</p>
+                    <div style="margin-bottom: 2rem;">
+            `;
+
+            skill.details.forEach(detail => {
+                html += `
+                    <div class="skill-detail-item">
+                        <div class="skill-bullet"></div>
+                        <p style="font-size: 0.9rem;">${detail}</p>
+                    </div>
+                `;
+            });
+
+            html += '</div>';
+
+            // Add projects for web skill
+            if (skillType === 'web' && skill.projects) {
+                html += `
+                    <div>
+                        <h4 style="font-size: 1.1rem; font-weight: 600; color: var(--accent-blue); margin-bottom: 1rem;">
+                            Proyectos Destacados:
+                        </h4>
+                `;
+                skill.projects.forEach(project => {
+                    html += `
+                        <div style="background: rgba(17, 17, 17, 0.8); border: 1px solid var(--border-color); border-radius: 1rem; padding: 1rem; margin-bottom: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <h5 style="font-weight: 600;">${project.name}</h5>
+                                <a href="${project.url}" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">
+                                    🔗
+                                </a>
+                            </div>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">${project.description}</p>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+            }
+
+            html += '</div>';
+            content.innerHTML = html;
+        }
+
+        // Projects functionality
+        function loadProjects() {
+            const container = document.getElementById('projects-container');
+            let html = '';
+            
+            // Define icons for each project
+            const projectIcons = {
+                'clickrush': '🎯',
+                'botrun': '🤖',
+                'unity': '🎮',
+                'roblox': '🟩',
+                'python-tools': '🐍'
+            };
+
+            portfolioData.projects.forEach((project, index) => {
+                const tagClass = index % 2 === 0 ? 'primary' : 'secondary';
+                const icon = projectIcons[project.id] || '💻';
+                
+                html += `
+                    <div class="project-card fade-in">
+                        <div class="project-header">
+                            <div class="project-icon">${icon}</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">${project.title}</h3>
+                            <p class="project-description">${project.description}</p>
+                            <div class="project-tags">
+                `;
+
+                project.tags.forEach((tag, tagIndex) => {
+                    const tagClass = tagIndex % 2 === 0 ? 'primary' : 'secondary';
+                    html += `<span class="project-tag ${tagClass}">${tag}</span>`;
+                });
+
+                html += '</div>';
+
+                if (project.link) {
+                    html += `
+                        <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="project-link">
+                            Ver Proyecto 🔗
+                        </a>
+                    `;
+                } else {
+                    let statusText = 'Ver Proyecto';
+                    if (project.type === 'development') statusText = 'En Desarrollo';
+                    if (project.type === 'private') statusText = 'Portfolio Privado';
+                    if (project.type === 'internal') statusText = 'Herramientas Internas';
+                    
+                    html += `<div style="color: var(--text-secondary); font-weight: 600;">${statusText}</div>`;
+                }
+
+                html += '</div></div>';
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Achievements functionality
+        function loadAchievements() {
+            const container = document.getElementById('achievements-container');
+            let html = '';
+
+            portfolioData.achievements.forEach((achievement, index) => {
+                html += `
+                    <div class="project-card fade-in">
+                        <div class="project-header" style="background: linear-gradient(-45deg, var(--accent-blue), var(--accent-light)); height: 150px;">
+                            <div class="project-icon" style="font-size: 3rem;">${achievement.icon}</div>
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">${achievement.title}</h3>
+                            <p class="project-description">${achievement.description}</p>
+                            <div style="background: rgba(0, 102, 204, 0.1); border: 1px solid var(--accent-blue); border-radius: 0.5rem; padding: 0.75rem; margin: 1rem 0;">
+                                <div style="font-weight: 600; color: var(--accent-blue); margin-bottom: 0.5rem;">
+                                    🎯 ${achievement.highlight}
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                `;
+
+                achievement.skills.forEach(skill => {
+                    html += `<span style="padding: 0.25rem 0.5rem; background: rgba(0, 102, 204, 0.2); color: var(--accent-blue); border-radius: 9999px; font-size: 0.8rem;">${skill}</span>`;
+                });
+
+                html += `
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Contact functionality
+        function loadContact() {
+            const container = document.getElementById('contact-container');
+            const profile = portfolioData.profile;
+
+            container.innerHTML = `
+                <div class="contact-card fade-in">
+                    <div class="contact-icon discord">💬</div>
+                    <h3 class="contact-title">Discord</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Conversemos en tiempo real sobre tu proyecto
+                    </p>
+                    <a href="https://discord.com/users/${profile.contact.discord}" target="_blank" rel="noopener noreferrer" class="btn btn-primary hover-glow" style="background: linear-gradient(135deg, #5865F2, #7289DA);">
+                        💬 ${profile.contact.discord}
+                    </a>
+                </div>
+                
+                <div class="contact-card fade-in">
+                    <div class="contact-icon github">🔗</div>
+                    <h3 class="contact-title">GitHub</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                        Revisa mi código y proyectos open source
+                    </p>
+                    <a href="https://github.com/${profile.contact.github}" target="_blank" rel="noopener noreferrer" class="btn btn-primary hover-glow" style="background: linear-gradient(135deg, #333, #000);">
+                        🔗 ${profile.contact.github}
+                    </a>
+                </div>
+            `;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializePortfolio);
+    </script>
+</body>
+</html>
